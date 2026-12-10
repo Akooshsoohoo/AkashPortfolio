@@ -1,428 +1,167 @@
-// app-grid.jsx — Variant B: engineering grid layout
-const { useState: gS, useEffect: gE, useRef: gR } = React;
+// app-grid.jsx: the home page. Levra's style. PROFILE (links, resume) comes from components.jsx.
+// The project text here is written for this page; each project's longer page is project.html?slug=<slug>.
+const { useState: gS } = React;
 
-function GHero() {
-  const mob = useIsMobile();
-  return (
-    <header style={{
-      padding: mob ? "20px 20px 40px" : "32px 48px 64px",
-      borderBottom: "1px solid var(--line)",
-    }}>
-      {/* topbar */}
-      <div style={{
-        display: "grid",
-        gridTemplateColumns: mob ? "1fr auto" : "1fr auto 1fr",
-        alignItems: "center", gap: 24,
-        fontFamily: "var(--mono)", fontSize: 12,
-        color: "var(--muted)",
-        marginBottom: mob ? 40 : 80,
-      }}>
-        <div style={{ display: "flex", gap: 16, alignItems: "center" }}>
-          <span style={{
-            display: "inline-block", width: 10, height: 10,
-            background: "var(--accent)",
-          }} />
-          <span style={{ color: "var(--fg)" }}>akash-saha</span>
-          {!mob && <span>~/portfolio</span>}
-        </div>
-        <nav style={{ display: "flex", gap: mob ? 16 : 24, fontSize: 13 }}>
-          <a href="#projects" style={{ color: "var(--muted)" }}>./projects</a>
-          <a href="#contact" style={{ color: "var(--muted)" }}>./contact</a>
-        </nav>
-        {!mob && (
-          <div style={{ textAlign: "right" }}>
-            <span>{PROFILE.location}</span>
-          </div>
-        )}
-      </div>
+const mailTo = PROFILE.email.replace("mailto:", "");
+const page = (slug) => `project.html?slug=${slug}`;
 
-      {/* hero grid */}
-      <div style={{
-        display: "grid",
-        gridTemplateColumns: mob ? "1fr" : "minmax(0, 3fr) minmax(0, 2fr)",
-        gap: mob ? 32 : 48,
-        alignItems: "center",
-      }}>
-        <div style={{ minWidth: 0 }}>
-          <Reveal as="p" style={{
-            margin: 0, marginBottom: 16,
-            fontFamily: "var(--mono)", fontSize: 13,
-            color: "var(--accent)",
-          }} delay={100}>
-            <span style={{ color: "var(--muted)" }}>{"// "}</span>
-            {"Computer science student · Rutgers · " + new Date(PROFILE.education[0].end + "-01T00:00").toLocaleString("en-US", { month: "short", year: "numeric" })}
-          </Reveal>
-
-          <Reveal as="h1" delay={200} style={{
-            margin: 0,
-            fontFamily: "var(--sans)",
-            fontWeight: 600,
-            fontSize: mob ? "clamp(48px, 13vw, 80px)" : "clamp(56px, 8.5vw, 128px)",
-            lineHeight: 0.95,
-            letterSpacing: "-0.04em",
-            color: "var(--fg)",
-          }}>
-            Akash Saha
-          </Reveal>
-
-          <Reveal as="p" delay={360} style={{
-            margin: "24px 0 0",
-            fontFamily: "var(--sans)",
-            fontSize: mob ? 16 : 20,
-            lineHeight: 1.6,
-            color: "var(--fg)",
-            maxWidth: mob ? "100%" : "62ch",
-            opacity: 0.9,
-          }}>
-            {PROFILE.intro}
-          </Reveal>
-        </div>
-
-        {/* headshot */}
-        <div style={{ display: "flex", justifyContent: "center", alignItems: "center" }}>
-          <Reveal delay={300} style={{
-            width: mob ? "clamp(160px, 55vw, 240px)" : "clamp(240px, 22vw, 320px)",
-            height: mob ? "clamp(160px, 55vw, 240px)" : "clamp(240px, 22vw, 320px)",
-            position: "relative",
-            border: "2px solid rgba(224, 138, 60, 0.55)",
-            background: "var(--panel)",
-            overflow: "hidden",
-            lineHeight: 0,
-            flexShrink: 0,
-          }}>
-            <img
-              src="headshot.jpg"
-              alt="Akash Saha"
-              style={{ display: "block", width: "100%", height: "100%", objectFit: "cover", objectPosition: "center 10%", transform: "scale(1.35)", transformOrigin: "center 10%" }}
-            />
-          </Reveal>
-        </div>
-      </div>
-    </header>
-  );
+function Chips({ items }) {
+  return <div className="chips">{items.map((x) => <span key={x}>{x}</span>)}</div>;
 }
 
-// ---------- project card ----------
-function GCard({ p, i, style = {} }) {
-  const [hov, setHov] = gS(false);
+const NAV = [["levra", "Levra"], ["easybillsplitting", "EasyBillSplitting"], ["sideplaza", "SidePlaza"], ["photolog", "PhotoLog"], ["scratch", "Scratch Paper"]];
+
+function TopBar() {
+  // highlights the project(s) crossing a line 40% down the window
+  const [active, setActive] = gS([]);
+  React.useEffect(() => {
+    const update = () => {
+      const line = window.innerHeight * 0.4;
+      setActive(NAV.filter(([id]) => {
+        const el = document.getElementById(id);
+        if (!el) return false;
+        const r = el.getBoundingClientRect();
+        return r.top <= line && r.bottom > line;
+      }).map(([id]) => id));
+    };
+    update();
+    const late = setTimeout(update, 1200); // images and fonts shift the layout after first paint
+    window.addEventListener("load", update);
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => { clearTimeout(late); window.removeEventListener("load", update); window.removeEventListener("scroll", update); window.removeEventListener("resize", update); };
+  }, []);
   return (
-    <a
-      href={`project.html?slug=${p.slug}`}
-      onMouseEnter={() => setHov(true)}
-      onMouseLeave={() => setHov(false)}
-      style={{
-        background: "var(--panel)",
-        border: "1px solid var(--line)",
-        display: "flex",
-        flexDirection: "column",
-        transition: "border-color 240ms, box-shadow 240ms, transform 360ms cubic-bezier(.2,.8,.2,1)",
-        borderColor: hov ? "rgba(224, 138, 60, 0.55)" : "var(--line)",
-        boxShadow: hov ? "0 0 0 1px rgba(224, 138, 60, 0.55)" : "none",
-        transform: hov ? "translateY(-3px)" : "translateY(0)",
-        color: "inherit",
-        textDecoration: "none",
-        ...style,
-      }}
-    >
-      {/* image */}
-      <div style={{
-        position: "relative",
-        aspectRatio: "16 / 10",
-        borderBottom: "1px solid var(--line)",
-        background: "#0a0a0b",
-        overflow: "hidden",
-        lineHeight: 0,
-      }}>
-        {p.imgs?.thumb
-          ? <img src={p.imgs.thumb} alt={p.title} style={{ display: "block", width: "100%", height: "100%", objectFit: "cover" }} />
-          : <image-slot id={`grid-${p.slug}-0`} placeholder={p.shots[0]} shape="rect" fit="cover" style={{ display: "block", width: "100%", height: "100%" }}></image-slot>
-        }
-        <div style={{
-          position: "absolute",
-          left: 0, top: 0,
-          padding: "8px 12px",
-          fontFamily: "var(--mono)", fontSize: 11,
-          background: "rgba(0,0,0,0.6)",
-          color: "var(--muted)",
-          pointerEvents: "none",
-        }}>{p.n}</div>
-      </div>
-
-      {/* body */}
-      <div style={{
-        padding: "28px 32px 32px",
-        display: "flex",
-        flexDirection: "column",
-        gap: 16,
-        flex: 1,
-      }}>
-        <div style={{
-          display: "flex", justifyContent: "space-between", alignItems: "baseline",
-          fontFamily: "var(--mono)", fontSize: 11,
-          color: "var(--muted)",
-          textTransform: "uppercase", letterSpacing: "0.06em",
-        }}>
-          <span>{p.role}</span>
-          <span>{p.year}</span>
-        </div>
-
-        <h3 style={{
-          margin: 0,
-          fontFamily: "var(--sans)",
-          fontWeight: 600,
-          fontSize: 30,
-          letterSpacing: "-0.02em",
-          color: "var(--fg)",
-        }}>{p.title}</h3>
-
-        <p style={{
-          margin: 0,
-          fontFamily: "var(--sans)",
-          fontSize: 15,
-          lineHeight: 1.6,
-          color: "var(--muted)",
-          flex: 1,
-        }}>{p.blurb}</p>
-
-        <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
-          {p.stack.slice(0, 5).map((s) => (
-            <span key={s} style={{
-              fontFamily: "var(--mono)", fontSize: 11,
-              padding: "3px 7px",
-              border: "1px solid var(--line-strong)",
-              color: "var(--fg)",
-            }}>{s}</span>
+    <div className="topbar"><div className="wrap">
+      <nav>
+        <a className="navlink" href="#contact">Contact</a>
+        <div className="pills" aria-label="Projects">
+          {NAV.map(([id, label]) => (
+            <a key={id} href={`#${id}`} className={active.includes(id) ? "pill on" : "pill"}>{label}</a>
           ))}
         </div>
-
-        {/* prominent CTA — whole card is a link, this is the visual anchor */}
-        <div style={{
-          marginTop: 8,
-          paddingTop: 18,
-          borderTop: "1px solid var(--line)",
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-        }}>
-          <span style={{
-            display: "inline-flex",
-            alignItems: "center",
-            gap: 10,
-            padding: "12px 18px",
-            background: hov ? "var(--accent)" : "transparent",
-            border: `2px solid ${hov ? "var(--accent)" : "var(--line-strong)"}`,
-            color: hov ? "#0b0b0c" : "var(--fg)",
-            fontFamily: "var(--mono)",
-            fontSize: 12,
-            letterSpacing: "0.1em",
-            textTransform: "uppercase",
-            transition: "background 220ms, color 220ms, border-color 220ms, gap 240ms",
-          }}>
-            Read more
-            <span style={{
-              display: "inline-block",
-              transform: hov ? "translateX(4px)" : "translateX(0)",
-              transition: "transform 240ms cubic-bezier(.2,.8,.2,1)",
-            }}>→</span>
-          </span>
-          <span style={{
-            fontFamily: "var(--mono)", fontSize: 11,
-            color: "var(--muted)",
-            letterSpacing: "0.06em",
-            textTransform: "uppercase",
-          }}>{p.slug}</span>
-        </div>
-      </div>
-    </a>
+        <a className="btn" href={PROFILE.resume} style={{ justifySelf: "end" }}>Resume</a>
+      </nav>
+    </div></div>
   );
 }
 
-function GProjects() {
-  const mob = useIsMobile();
+function Hero() {
   return (
-    <section id="projects" style={{
-      padding: mob ? "48px 20px 56px" : "72px 80px 80px",
-    }}>
-      <div style={{
-        display: "flex",
-        justifyContent: "space-between",
-        alignItems: "baseline",
-        marginBottom: 40,
-      }}>
-        <h2 style={{
-          margin: 0,
-          fontFamily: "var(--sans)",
-          fontWeight: 600,
-          fontSize: mob ? 28 : 36,
-          letterSpacing: "-0.02em",
-        }}>Projects</h2>
-        <span style={{
-          fontFamily: "var(--mono)", fontSize: 12,
-          color: "var(--muted)",
-        }}>{"// "}{PROJECTS.length} entries</span>
-      </div>
-
-      <div style={{
-        display: "grid",
-        gridTemplateColumns: mob ? "1fr" : "repeat(2, minmax(0, 1fr))",
-        gap: 24,
-      }}>
-        {PROJECTS.map((p, i) => {
-          // With an odd count on the 2-column grid, center the last card at the same width as the rest
-          const orphan = !mob && PROJECTS.length % 2 === 1 && i === PROJECTS.length - 1;
-          return (
-            <GCard
-              key={p.slug}
-              p={p}
-              i={i}
-              style={orphan ? { gridColumn: "1 / -1", justifySelf: "center", width: "calc(50% - 12px)" } : {}}
-            />
-          );
-        })}
-      </div>
-    </section>
-  );
-}
-
-function GContact() {
-  const mob = useIsMobile();
-  return (
-    <section id="contact" style={{
-      padding: mob ? "40px 20px 24px" : "60px 48px 32px",
-      borderTop: "1px solid var(--line)",
-    }}>
-      <div style={{
-        display: "grid",
-        gridTemplateColumns: mob ? "1fr" : "1fr 2fr",
-        gap: mob ? 32 : 64,
-        alignItems: "start",
-      }}>
+    <div className="wrap">
+      <header className="hero">
         <div>
-          <h2 style={{
-            margin: 0,
-            fontFamily: "var(--sans)",
-            fontWeight: 600,
-            fontSize: mob ? 28 : 36,
-            letterSpacing: "-0.02em",
-          }}>Contact</h2>
-          <p style={{
-            margin: "16px 0 0",
-            fontFamily: "var(--sans)",
-            fontSize: 14,
-            color: "var(--muted)",
-            lineHeight: 1.6,
-            maxWidth: "32ch",
-          }}>
-            Reach out about internships, projects, or anything else.
-          </p>
+          <h1>Akash Saha</h1>
+          <p className="lede">Computer science student at Rutgers, graduating December 2026, and a sergeant in the U.S. Army Reserve.</p>
+          <div className="row">
+            <a className="btn" href="#projects">See my projects</a>
+            <a className="btn soft" href={PROFILE.github} target="_blank" rel="noreferrer">GitHub</a>
+            <a className="btn soft" href={PROFILE.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
+          </div>
         </div>
-
-        <div style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(2, 1fr)",
-          gap: 1,
-          background: "var(--line)",
-          border: "1px solid var(--line)",
-        }}>
-          <GContactCell k="email" v="1sahakash1@gmail.com" copyText="1sahakash1@gmail.com" />
-          <GContactCell k="github" v="@Akooshsoohoo" href={PROFILE.github} />
-          <GContactCell k="linkedin" v="akash-saha5111" href={PROFILE.linkedin} />
-          <GContactCell k="resume" v="resume.pdf" href={PROFILE.resume} />
-        </div>
-      </div>
-
-      <footer style={{
-        marginTop: 48,
-        paddingTop: 20,
-        borderTop: "1px solid var(--line)",
-        display: "flex", justifyContent: "space-between",
-        fontFamily: "var(--mono)", fontSize: 11,
-        color: "var(--muted)",
-      }}>
-        <span>© Akash Saha — 2026</span>
-        <span>{PROFILE.location}</span>
-      </footer>
-    </section>
+        <div className="portrait"><img src="me.jpg" alt="Akash Saha" /></div>
+      </header>
+    </div>
   );
 }
 
-function GContactCell({ k, v, href, copyText }) {
-  const [hov, setHov] = gS(false);
-  const [copied, setCopied] = gS(false);
-
-  if (copyText) {
-    const handleCopy = () => {
-      navigator.clipboard.writeText(copyText).then(() => {
-        setCopied(true);
-        setTimeout(() => setCopied(false), 1800);
-      });
-    };
-    return (
-      <button
-        onClick={handleCopy}
-        onMouseEnter={() => setHov(true)}
-        onMouseLeave={() => setHov(false)}
-        style={{
-          padding: "20px 22px",
-          background: hov ? "var(--accent)" : "var(--bg)",
-          color: hov ? "#0b0b0c" : "var(--fg)",
-          display: "flex",
-          flexDirection: "column",
-          gap: 6,
-          transition: "background 280ms, color 280ms",
-          border: "none",
-          cursor: "pointer",
-          textAlign: "left",
-        }}
-      >
-        <span style={{
-          fontFamily: "var(--mono)", fontSize: 11,
-          color: hov ? "#0b0b0c" : "var(--muted)",
-          transition: "color 280ms",
-        }}>{k}</span>
-        <span style={{ fontFamily: "var(--mono)", fontSize: 15 }}>
-          {v} <span style={{ opacity: 0.6 }}>{copied ? "✓" : "⎘"}</span>
-        </span>
-      </button>
-    );
-  }
-
-  const ext = href.startsWith("http") || href.startsWith("mailto");
+function Projects() {
   return (
-    <a
-      href={href}
-      target={ext ? "_blank" : undefined}
-      rel={ext ? "noreferrer" : undefined}
-      onMouseEnter={() => setHov(true)}
-      onMouseLeave={() => setHov(false)}
-      style={{
-        padding: "20px 22px",
-        background: hov ? "var(--accent)" : "var(--bg)",
-        color: hov ? "#0b0b0c" : "var(--fg)",
-        display: "flex",
-        flexDirection: "column",
-        gap: 6,
-        transition: "background 280ms, color 280ms",
-      }}
-    >
-      <span style={{
-        fontFamily: "var(--mono)", fontSize: 11,
-        color: hov ? "#0b0b0c" : "var(--muted)",
-        transition: "color 280ms",
-      }}>{k}</span>
-      <span style={{
-        fontFamily: "var(--mono)", fontSize: 15,
-      }}>{v} <span style={{ opacity: 0.6 }}>↗</span></span>
-    </a>
+    <div id="projects">
+      <div id="levra" className="th th-lev"><section className="wrap feature flip">
+        <div className="text">
+          <div className="meta">iPhone app, 2026</div>
+          <h2 className="brand"><img src="levrapics/levra-icon.svg" alt="" />Levra</h2>
+          <p>Type your workout in plain English. Levra turns it into logged lifts, cardio, and body weight.</p>
+          <Chips items={["Swift", "SwiftUI", "Flask", "PostgreSQL"]} />
+          <div className="row">
+            <a className="btn" href={page("gymllm")}>How it works</a>
+            <a className="btn soft" href="https://levraapp.com/" target="_blank" rel="noreferrer">levraapp.com</a>
+          </div>
+        </div>
+        <div className="phone"><video src="levrapics/levra-clip.mp4" poster="levrapics/levra-poster.png" autoPlay muted loop playsInline /></div>
+      </section></div>
+
+      <div id="easybillsplitting" className="th th-ebs"><section className="wrap feature">
+        <div className="text">
+          <div className="meta">iPhone and web app, 2026</div>
+          <h2>EasyBillSplitting</h2>
+          <p>Scan the receipt, hand out the items, and see who owes what. No accounts.</p>
+          <Chips items={["React", "Capacitor", "Swift", "Tesseract.js"]} />
+          <div className="row">
+            <a className="btn" href={page("easybillsplitting")}>How it works</a>
+            <a className="btn soft" href="https://apps.apple.com/us/app/easybillsplitting/id6832764218" target="_blank" rel="noreferrer">App Store</a>
+            <a className="btn soft" href="https://www.easybillsplitting.com" target="_blank" rel="noreferrer">Website</a>
+          </div>
+        </div>
+        <div className="phone"><video src="easybillsplittingpics/page-assign.mp4" poster="easybillsplittingpics/page-poster.jpg" autoPlay muted loop playsInline preload="metadata" /></div>
+      </section></div>
+
+      <div id="sideplaza" className="th th-sp"><section className="wrap feature wide">
+        <div className="text">
+          <div className="meta">Web and Windows app, 2026</div>
+          <h2>SidePlaza</h2>
+          <p>Planning, focus timers, notes, and stats in one place.</p>
+          <Chips items={["Tauri", "React", "TypeScript", "Supabase"]} />
+          <div className="row">
+            <a className="btn" href={page("everythingapp")}>How it works</a>
+            <a className="btn soft" href="https://sideplaza.com/" target="_blank" rel="noreferrer">sideplaza.com</a>
+          </div>
+        </div>
+        <div className="window"><video src="everythingapp pics/home-drag.mp4" poster="everythingapp pics/page-poster.jpg" autoPlay muted loop playsInline preload="metadata" /></div>
+      </section></div>
+
+      <div className="th-after"><div className="wrap">
+        <section className="small">
+          <div id="photolog" className="card th-pl">
+            <h3>PhotoLog Analytics</h3>
+            <p>Turns a Google Takeout export into charts of when you take photos and videos, and flags the unusually busy days.</p>
+            <div className="links"><a href={page("photolog")}>Read more</a><a href="https://photolog-analytics.onrender.com" target="_blank" rel="noreferrer">Live demo</a></div>
+          </div>
+          <div id="scratch" className="card th-sc">
+            <h3>Scratch Paper</h3>
+            <p>A Chrome extension notepad with pages, folders, and six colour themes.</p>
+            <div className="links"><a href={page("scratch")}>Read more</a><a href="https://chromewebstore.google.com/detail/scratch-paper/omlgcphcnbplaaiolgnpkdhdkgkjedel" target="_blank" rel="noreferrer">Chrome Web Store</a></div>
+          </div>
+        </section>
+      </div></div>
+    </div>
+  );
+}
+
+function Contact() {
+  const [copied, setCopied] = gS(false);
+  const copy = () => navigator.clipboard.writeText(mailTo).then(() => { setCopied(true); setTimeout(() => setCopied(false), 1800); });
+  return (
+    <div className="wrap">
+      <section id="contact" className="close">
+        <h2>Get in touch.</h2>
+        <div className="row">
+          <button className="btn" onClick={copy}>{copied ? "Copied" : "Copy email"}</button>
+          <a className="btn soft" href={PROFILE.github} target="_blank" rel="noreferrer">GitHub</a>
+          <a className="btn soft" href={PROFILE.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
+          <a className="btn soft" href={PROFILE.resume}>Resume</a>
+        </div>
+      </section>
+      <footer><span>© Akash Saha, 2026</span><span>{PROFILE.location}</span></footer>
+    </div>
   );
 }
 
 function GApp() {
+  // EasyBillSplitting's font, same as its project page
+  React.useEffect(() => {
+    const l = document.createElement("link");
+    l.rel = "stylesheet";
+    l.href = "https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap";
+    document.head.appendChild(l);
+  }, []);
   return (
     <React.Fragment>
-      <GHero />
-      <GProjects />
-      <GContact />
+      <TopBar />
+      <Hero />
+      <Projects />
+      <Contact />
     </React.Fragment>
   );
 }

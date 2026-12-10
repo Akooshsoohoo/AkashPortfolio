@@ -7,3 +7,6 @@ npm-debug.log*
 .claude/
 variant-b/
 
+
+# local design notes and assets: contain private details, never deploy
+design/

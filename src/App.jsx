@@ -37,7 +37,7 @@ const projects = [
     type: "AI workout logger",
     status: "Local-first app",
     accent: "red",
-    tech: ["Python", "Flask", "OpenAI API", "Pandas", "CSV"],
+    tech: ["Python", "Flask", "Pandas", "CSV"],
     links: [{ label: "GitHub", href: "https://github.com/Akooshsoohoo/GymLLM" }],
     summary:
       "A workout logger that turns plain-English gym notes into structured workout history.",
