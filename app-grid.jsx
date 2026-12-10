@@ -85,7 +85,7 @@ function Projects() {
       <div id="easybillsplitting" className="th th-ebs"><section className="wrap feature">
         <div className="text">
           <div className="meta">iPhone and web app, 2026</div>
-          <h2>EasyBillSplitting</h2>
+          <h2 className="brand"><img src="easybillsplittingpics/page-icon.png" alt="" />EasyBillSplitting</h2>
           <p>Scan the receipt, hand out the items, and see who owes what. No accounts.</p>
           <Chips items={["React", "Capacitor", "Swift", "Tesseract.js"]} />
           <div className="row">
@@ -100,7 +100,7 @@ function Projects() {
       <div id="sideplaza" className="th th-sp"><section className="wrap feature wide">
         <div className="text">
           <div className="meta">Web and Windows app, 2026</div>
-          <h2>SidePlaza</h2>
+          <h2 className="brand"><img src="everythingapp pics/page-icon.svg" alt="" />SidePlaza</h2>
           <p>Planning, focus timers, notes, and stats in one place.</p>
           <Chips items={["Tauri", "React", "TypeScript", "Supabase"]} />
           <div className="row">
@@ -114,12 +114,12 @@ function Projects() {
       <div className="th-after"><div className="wrap">
         <section className="small">
           <div id="photolog" className="card th-pl">
-            <h3>PhotoLog Analytics</h3>
+            <h3 className="brand"><img src="photologanalyticspics/page-icon.svg" alt="" />PhotoLog Analytics</h3>
             <p>Turns a Google Takeout export into charts of when you take photos and videos, and flags the unusually busy days.</p>
             <div className="links"><a href={page("photolog")}>Read more</a><a href="https://photolog-analytics.onrender.com" target="_blank" rel="noreferrer">Live demo</a></div>
           </div>
           <div id="scratch" className="card th-sc">
-            <h3>Scratch Paper</h3>
+            <h3 className="brand"><img src="scratchpaperpics/page-icon.png" alt="" />Scratch Paper</h3>
             <p>A Chrome extension notepad with pages, folders, and six colour themes.</p>
             <div className="links"><a href={page("scratch")}>Read more</a><a href="https://chromewebstore.google.com/detail/scratch-paper/omlgcphcnbplaaiolgnpkdhdkgkjedel" target="_blank" rel="noreferrer">Chrome Web Store</a></div>
           </div>
