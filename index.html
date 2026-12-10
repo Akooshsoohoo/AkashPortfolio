@@ -104,6 +104,27 @@
     .portrait{justify-self:start}
     .lede{font-size:21px}
   }
+  /* phones: all five project pills visible, button rows on one line, centred small cards */
+  @media(max-width:760px){
+    .card.th-pl,.card.th-sc{text-align:center}
+    .card .links{justify-content:center}
+  }
+  @media(max-width:500px){
+    .pills{flex-wrap:wrap;justify-content:center;overflow:visible;padding-bottom:2px}
+    .pill{font-size:13px;padding:5px 11px}
+    [id]{scroll-margin-top:132px}
+    .text .row,.hero .row{flex-wrap:nowrap;gap:8px}
+    .text .row .btn,.hero .row .btn{flex:1 1 auto;justify-content:center;white-space:nowrap;height:44px;padding:0 10px;font-size:15px}
+    .close .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    .close .btn{justify-content:center}
+  }
+  @media(max-width:360px){
+    .wrap{padding:0 18px}
+    .hero,.feature,.small{grid-template-columns:minmax(0,1fr)}
+    .text .row,.hero .row{gap:6px}
+    .text .row .btn,.hero .row .btn{font-size:13px;padding:0 6px}
+    .close .btn{padding:0 8px;justify-content:center}
+  }
 </style>
 <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
 <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>

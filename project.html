@@ -242,7 +242,7 @@
     .hero,.step,.cols,.flow,.pager,.gallery.g3,.thead,.cardrow,.stackgrid,.choices{grid-template-columns:1fr;gap:24px}
     .cardrow.two{grid-template-columns:1fr}
     .hero:has(.herowin){grid-template-columns:1fr}
-    .pipe{grid-template-columns:1fr}
+    .pipe,.pipe.four{grid-template-columns:1fr}
     .pipe .arrow{justify-self:center;transform:rotate(90deg)}
     .thead .phone,.thead .shot{order:-1}
     .step.flip .text{order:0}
@@ -251,7 +251,20 @@
     nav{grid-template-columns:1fr auto;gap:12px}nav div{display:none}
     .lede{font-size:21px}
   }
-  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  /* phones: link buttons share one line, status sits under them as plain text */
+  @media(max-width:500px){
+    .row{gap:8px}
+    .row .btn{flex:1 1 0;min-width:max-content;justify-content:center;white-space:nowrap;height:44px;padding:0 10px;font-size:15px}
+    body .row .status{flex:0 0 100%;text-align:center;border:0;background:none;box-shadow:none;padding:4px 0 0;color:var(--ink2)}
+  }
+  @media(max-width:360px){
+    .row .btn{font-size:14px;padding:0 8px}
+    .facts,.facts.three{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+    .fact{padding:14px 12px;overflow-wrap:anywhere}
+    .brand.long{font-size:30px;gap:12px}
+    body.sc .window.narrow{width:260px}
+  }
+{html{scroll-behavior:auto}}
 </style>
 
 <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
