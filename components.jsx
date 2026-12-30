@@ -22,6 +22,10 @@ const PROJECTS = [
       "Google OAuth",
     ],
     links: [
+      {
+        label: "App Store",
+        href: "https://apps.apple.com/us/app/levra-workouts-in-plain-words/id6820850967",
+      },
       { label: "Website", href: "https://levraapp.com/" },
     ],
     siteHref: "https://levraapp.com/",
@@ -99,6 +103,30 @@ const PROJECTS = [
   },
   {
     n: "04",
+    slug: "pocketmmt",
+    title: "Pocket MMT",
+    year: "2026",
+    role: "Web app",
+    blurb: "A manual muscle testing reference for PT and OT students, with 3D anatomy.",
+    long: "Look up any of 60 muscle tests by action, muscle, or nerve. Each gives the patient position, stabilization, palpation, and common substitutions, and a grade finder turns what you saw into a 0 to 5 grade.",
+    stack: ["React", "TypeScript", "Vite", "Three.js"],
+    links: [
+      { label: "Live site", href: "https://pocket-mmt.vercel.app" },
+    ],
+    accent: "#5fb8c9",
+    shots: ["Test list", "3D model", "Grade finder"],
+    imgs: {
+      thumb: "pocketmmtpics/test.png",
+      hero: "pocketmmtpics/test.png",
+      gallery: [
+        "pocketmmtpics/home.png",
+        "pocketmmtpics/test.png",
+        "pocketmmtpics/grade.png",
+      ],
+    },
+  },
+  {
+    n: "05",
     slug: "photolog",
     title: "PhotoLog Analytics",
     year: "2026",
@@ -124,7 +152,7 @@ const PROJECTS = [
     },
   },
   {
-    n: "05",
+    n: "06",
     slug: "scratch",
     title: "Scratch Paper",
     year: "2024",

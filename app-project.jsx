@@ -53,6 +53,26 @@ const DETAIL = {
       },
     ],
   },
+  pocketmmt: {
+    tagline: "A manual muscle testing study reference for physical and occupational therapy students.",
+    period: "Oct 2026 — ongoing",
+    role: "Solo build",
+    stack: ["React", "TypeScript", "Vite", "Three.js"],
+    sections: [
+      {
+        h: "What",
+        p: "Sixty muscle tests you can search by action, muscle or nerve and filter by region and patient position. Each gives the position, stabilization, palpation, resistance and the common substitutions to watch for.",
+      },
+      {
+        h: "How",
+        p: "React and TypeScript with typed test data, built with Vite. A Three.js viewer shows the movement on anatomy models from open sources, including BodyParts3D (CC BY 4.0), with the prime movers highlighted.",
+      },
+      {
+        h: "Grade finder",
+        p: "Pick the limb position, how much of the range was completed, and the resistance or contraction. It returns a grade from 0 to 5, with its name and a one line definition.",
+      },
+    ],
+  },
   photolog: {
     tagline: "A dashboard for analyzing Google Photos Takeout metadata using SQLite, charts, and clustering.",
     period: "Feb 2026 — ongoing",
@@ -109,7 +129,7 @@ const TECH = {
     ],
     status: "On the Chrome Web Store",
     hero: { img: "scratchpaperpics/page-editor.jpg", alt: "The Scratch Paper popup with a to-do page", narrow: true },
-    facts: [["My role", "Solo, front end only"], ["Started", "September 2024"], ["Version", "1.2"], ["Users", "60 on the Chrome Web Store"]],
+    facts: [["My role", "Solo, front end only"], ["Started", "September 2024"], ["Version", "1.2"], ["Users", "50+ active users"]],
     why: "I wanted somewhere to put a thought straight from the browser toolbar, without switching to another app or opening a new tab. It had to open instantly and put you back on the page you were last writing.",
     capsTitle: "What it does",
     capsNote: "Everything here describes version 1.2, the one on the Chrome Web Store. It has no server of its own and no libraries.",

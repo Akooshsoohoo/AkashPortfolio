@@ -9,7 +9,7 @@ function Chips({ items }) {
   return <div className="chips">{items.map((x) => <span key={x}>{x}</span>)}</div>;
 }
 
-const NAV = [["levra", "Levra"], ["easybillsplitting", "EasyBillSplitting"], ["sideplaza", "SidePlaza"], ["photolog", "PhotoLog"], ["scratch", "Scratch Paper"]];
+const NAV = [["levra", "Levra"], ["easybillsplitting", "EasyBillSplitting"], ["sideplaza", "SidePlaza"], ["pocketmmt", "Pocket MMT"], ["photolog", "PhotoLog"], ["scratch", "Scratch Paper"]];
 
 function TopBar() {
   // highlights the project(s) crossing a line 40% down the window
@@ -109,6 +109,20 @@ function Projects() {
           </div>
         </div>
         <div className="window"><video src="everythingapp pics/home-drag.mp4" poster="everythingapp pics/page-poster.jpg" autoPlay muted loop playsInline preload="metadata" /></div>
+      </section></div>
+
+      <div id="pocketmmt" className="th th-mmt"><section className="wrap feature wide">
+        <div className="text">
+          <div className="meta">Web app, 2026</div>
+          <h2 className="brand"><img src="pocketmmtpics/page-icon.svg" alt="" />Pocket MMT</h2>
+          <p>A muscle testing study reference for PT and OT students, with anatomy that moves in 3D.</p>
+          <Chips items={["React", "TypeScript", "Three.js", "Python"]} />
+          <div className="row">
+            <a className="btn" href={page("pocketmmt")}>How it works</a>
+            <a className="btn soft" href="https://pocket-mmt.vercel.app" target="_blank" rel="noreferrer">pocket-mmt.vercel.app</a>
+          </div>
+        </div>
+        <div className="window"><video src="pocketmmtpics/pocketmmt.mp4" poster="pocketmmtpics/pocketmmt-poster.jpg" autoPlay muted loop playsInline preload="metadata" /></div>
       </section></div>
 
       <div className="th-after"><div className="wrap">

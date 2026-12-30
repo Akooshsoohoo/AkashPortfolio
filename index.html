@@ -92,6 +92,14 @@
   .th-sp .chips span{border:2px solid #1b1a17}
   .th-sp .window{padding:0;overflow:hidden;border:2px solid #1b1a17;box-shadow:none}
   .th-sp .window video{border-radius:0}
+  /* Pocket MMT: its own pale grey and red */
+  .th-mmt{background:#f3efef;--accent:#b3202f;--accent-ink:#8f1925;--ink:#141213;--ink2:#4a4446}
+  .th-mmt .btn{border:2px solid #b3202f;background:#b3202f;color:#fff}
+  .th-mmt .btn.soft{background:#fff;color:#141213;border-color:#141213}
+  .th-mmt .feature.wide .row{flex-wrap:wrap}
+  .th-mmt .btn{white-space:nowrap}
+  .th-mmt .window{padding:0;overflow:hidden}
+  .th-mmt .window video{border-radius:0}
   /* PhotoLog and Scratch Paper cards */
   /* the two small cards are identical except for the colour of the top edge */
   .card.th-pl,.card.th-sc{border:1px solid var(--line);border-top-width:4px;border-radius:20px}
@@ -112,7 +120,7 @@
     .portrait{justify-self:start}
     .lede{font-size:21px}
   }
-  /* phones: all five project pills visible, button rows on one line, centred small cards */
+  /* phones: all six project pills visible, button rows on one line, centred small cards */
   @media(max-width:760px){
     .card.th-pl,.card.th-sc{text-align:center}
     .card .links{justify-content:center}
